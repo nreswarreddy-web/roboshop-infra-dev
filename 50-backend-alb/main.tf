@@ -1,4 +1,3 @@
-# load balncer for backend
 resource "aws_lb" "backend" {
   name               = "${local.common_name}-backend" # roboshop-dev-backend
   internal           = true
@@ -15,7 +14,6 @@ resource "aws_lb" "backend" {
     }
   )
 }
-# listener 
 
 resource "aws_lb_listener" "http" {
   load_balancer_arn = aws_lb.backend.arn
@@ -33,8 +31,6 @@ resource "aws_lb_listener" "http" {
     }
   }
 }
-
-#route 53 
 
 resource "aws_route53_record" "backend_alb" {
   zone_id = var.zone_id
